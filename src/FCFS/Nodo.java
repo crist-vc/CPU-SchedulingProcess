@@ -10,13 +10,13 @@ package FCFS;
  */
 public class Nodo {
     
-    private int NumP;
-    private int H_Ll;
-    private int T_S;
+    private int NumP;//numero de proceso
+    private int H_Ll;//arrival time
+    private int T_S;//service time
     
-    private int T_F;
-    private int T_R;
-    private float T_NR;
+    private int T_F;//tiempo fzn
+    private int T_R;//tiempo de retorno
+    private float T_NR;//tiempo nr
 
     public Nodo(int H_Ll, int T_S) {
         this.H_Ll = H_Ll;

@@ -5,6 +5,10 @@
 package Simulador;
 
 import FCFS.FrameFCFS;
+import Priority.FramePrority;
+import RR.FrameRR;
+import SJF.FrameSJF;
+import SJF.FrameSJF2;
 
 
 /**
@@ -105,21 +109,21 @@ public class Calendarización extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btmFCFSActionPerformed
 
     private void btmSJFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmSJFActionPerformed
-        SJF ventana1 = new SJF();
+        FrameSJF2 ventana1 = new FrameSJF2();
         Menu_Opciones.escritorio.add(ventana1);
         ventana1.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btmSJFActionPerformed
 
     private void btmPRIORITYActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmPRIORITYActionPerformed
-        PRIORITY ventana1 = new PRIORITY();
+        FramePrority ventana1 = new FramePrority();
         Menu_Opciones.escritorio.add(ventana1);
         ventana1.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btmPRIORITYActionPerformed
 
     private void btmRRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmRRActionPerformed
-        RR ventana1 = new RR();
+        FrameRR ventana1 = new FrameRR();
         Menu_Opciones.escritorio.add(ventana1);
         ventana1.setVisible(true);
         this.dispose();
