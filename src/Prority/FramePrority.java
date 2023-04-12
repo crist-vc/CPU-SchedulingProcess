@@ -214,14 +214,14 @@ public class FramePrority extends JFrame {
         int sizelist = list.size();
         int size = list.get(sizelist - 1).getTiempoEjecucion();
         
-        g.setColor(Color.BLACK);
+        /*g.setColor(Color.BLACK);
         g.drawString("Media Tq:", 550, 160);
         String Tq = Float.toString(MediaA);
         g.drawString(Tq, 640, 160);
         
         g.drawString("Media Tq / Ts:", 550, 190);
         String Tqs = Float.toString(MediaF);
-        g.drawString(Tq, 640, 190);
+        g.drawString(Tq, 640, 190);*/
 
         //Dibujar Tabla
         g.drawString("Priority / Procesos:", 100, 200);
