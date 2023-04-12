@@ -9,11 +9,8 @@ import java.util.ArrayList;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.*;
-
 import javax.swing.*;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 import javax.swing.JOptionPane;
 
@@ -28,7 +25,7 @@ public class FrameSJF extends JFrame{
     
     public FrameSJF(){
         //variables del proceso
-        int Hl, Ts;
+        int Hl, Ts, Tqs;
         ArrayList<Nodo> Temp = new ArrayList<>();
         int Ps = Integer.parseInt(JOptionPane.showInputDialog(null, 
                 "Ingresa la cantidad de procesos:", "No. Procesos", 
@@ -56,7 +53,7 @@ public class FrameSJF extends JFrame{
                 for(Nodo nodo : Temp){
                     if(nodo.getH_Ll() <= mini){
                         mini = nodo.getH_Ll();
-                        pos = cont++;
+                        pos = cont;
                     }
                     cont++;
                 }
@@ -124,8 +121,8 @@ public class FrameSJF extends JFrame{
         MediaF = Media/NumPro;
         list = SJF;
         
-        setTitle("Algoritmos de Planificacion: SPJ " + "Shortest-Job Firs");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setTitle("Algoritmos de Planificacion: SJF " + "Shortest-Job Firs");
+        //setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 800, 600);
         
         int Ncol = NumPro+1;
@@ -176,7 +173,7 @@ public class FrameSJF extends JFrame{
         for (int i = 0; i < Ncol; i++) {
             if (i == 0){columnas[i] = "Numero de Procesos: ";}
             else{
-                columnas[i] = SJF.get(in).getNumP();
+                columnas[i] = Temp2.get(in).getNumP();
                 in++;
             }
         }

@@ -6,6 +6,7 @@ package RR;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -33,16 +34,8 @@ public class FrameRR extends JFrame {
     int totalW_T = 0;
     int totalB_T = 0;
     int A_T, B_T, Ps, quantum, numPro;
-    private final int WIDTH = 700;
-    private final int HEIGHT = 500;
-    private final int ROW_HEIGHT = 25;
-    private final int COLUMN_WIDTH = 80;
-    private final int TABLE_Y_OFFSET = 40;
-    private final int GANTT_X_OFFSET = 80;
-    private final int GANTT_Y_OFFSET = 300;
 
     public FrameRR() {
-        //variables del proceso
         JTable tabla;
         DefaultTableModel modelo;
         ArrayList<procesoRR> listaProcesos = new ArrayList<>();
@@ -72,6 +65,7 @@ public class FrameRR extends JFrame {
         }
 
         ArrayList<procesoRR> resultados = listaProcesos;
+        RR = listaProcesos;
 
         // Ordenar la lista de procesos por tiempo de llegada
         Collections.sort(resultados, new Comparator<procesoRR>() {
@@ -116,7 +110,7 @@ public class FrameRR extends JFrame {
         modelo.addColumn("Proceso");
         modelo.addColumn("Tiempo llegada");
         modelo.addColumn("Burst time");
-        modelo.addColumn("Turnaround time");
+        modelo.addColumn("Quantum");
         modelo.addColumn("Waiting time");
 
         // Llenar la tabla con los resultados de la lista de procesos
@@ -125,7 +119,7 @@ public class FrameRR extends JFrame {
             fila[0] = proceso.getNameP();
             fila[1] = proceso.getA_T();
             fila[2] = proceso.getB_T();
-            fila[3] = proceso.getRR_T();
+            fila[3] = quantum;
             fila[4] = proceso.getW_T();
             modelo.addRow(fila);
         }
@@ -138,7 +132,7 @@ public class FrameRR extends JFrame {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); // colocar elementos de forma vertical
         //ganttEstatico
-        BufferedImage staticGanttImage = createStaticGanttImage(resultados, totalB_T);
+        /*BufferedImage staticGanttImage = createStaticGanttImage(resultados, totalB_T);
         JLabel staticGanttLabel = new JLabel();
         staticGanttLabel.setIcon(new javax.swing.ImageIcon(staticGanttImage));
         staticGanttLabel.setBounds(GANTT_X_OFFSET, GANTT_Y_OFFSET, staticGanttImage.getWidth(), staticGanttImage.getHeight());
@@ -148,17 +142,17 @@ public class FrameRR extends JFrame {
         JLabel ganttLabel = new JLabel();
         ganttLabel.setIcon(new javax.swing.ImageIcon(dynamicGanttImage));
         ganttLabel.setBounds(GANTT_X_OFFSET, GANTT_Y_OFFSET, dynamicGanttImage.getWidth(), dynamicGanttImage.getHeight());
-        // Agregar la tabla al panel
+        // Agregar la tabla al panel*/
         panel.add(new JScrollPane(tabla));
         // Agregar el diagrama de Gantt al panel
-        panel.add(staticGanttLabel);
+        //panel.add(staticGanttLabel);
         //panel.add(ganttLabel);
         // Agregar el panel al contenedor principal
-        getContentPane().add(panel, BorderLayout.CENTER);
+        //getContentPane().add(panel, BorderLayout.CENTER);
         // Mostrar la ventana
         add(panel);
         setTitle("Algoritmo de Planificacion: RR " + "Round Robin");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 800, 700);
         setLocationRelativeTo(null);
         setVisible(true);
@@ -174,7 +168,49 @@ public class FrameRR extends JFrame {
         return letra;
     }
 
-    public static BufferedImage createStaticGanttImage(ArrayList<procesoRR> resultados, int tiempoTotal) {
+    /*public void paint(Graphics g) {
+        super.paint(g);
+
+        int totalSize = totalB_T;
+        int maxInterval = (totalSize / quantum) + 1;
+
+        g.setColor(Color.BLACK);
+        g.drawString("Diagrama de Gantt", 80, 250);
+
+        // dibujar tabla
+        int separa = quantum;
+        g.drawString("Proceso", 80, 270);
+        for (int i = 1; i <= maxInterval; i++) {
+            g.drawString("Q" + separa, 80 + (i - 1) * quantum * 10, 280);
+            g.drawLine(50 + (i - 1) * quantum * 10, 90, 50 + (i - 1) * quantum * 10, 300);
+            separa += separa;
+        }
+
+        int y = 100;
+        for (procesoRR nodo : RR) {
+            int burstTime = nodo.getB_T();
+            int x = 50;
+            g.drawString("P" + nodo.getNameP(), x, y - 20);
+            for (int i = 1; i <= maxInterval && burstTime > 0; i++) {
+                int width = Math.min(burstTime, quantum);
+                burstTime -= width;
+                Color color = getRandomColor();
+                g.setColor(color);
+                g.fillRect(x, y, width * 10, 20);
+                x += width * 10;
+            }
+            y += 40;
+        }
+    }
+
+    private Color getRandomColor() {
+        int R = (int) (Math.random() * 256);
+        int G = (int) (Math.random() * 256);
+        int B = (int) (Math.random() * 256);
+        return new Color(R, G, B);
+    }*/
+
+   /* public static BufferedImage createStaticGanttImage(ArrayList<procesoRR> resultados, int tiempoTotal) {
         int height = 100;
         int width = 800;
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
@@ -201,6 +237,11 @@ public class FrameRR extends JFrame {
             g2d.drawString(s, x, y + 10);
             x += separacion;
         }
+        // Dibujar el eje horizontal
+        g2d.drawLine(0, 20, width - 1, 20);
+        g2d.drawLine(0, 50, width - 1, 50);
+        g2d.drawString("0", 0, 15);
+        g2d.drawString(Integer.toString(tiempoTotal), width - 20, 15);
 
         // Dibujar líneas del tiempo
         g2d.setColor(Color.BLACK);
@@ -236,6 +277,7 @@ public class FrameRR extends JFrame {
         g.drawString(Integer.toString(tiempoTotal), ancho - 20, 15);
 
         // Dibujar los bloques de tiempo para cada proceso
+        int separacion = ancho / resultados.size();
         int x = 0;
         int y = 20;
         Random random = new Random();
@@ -246,11 +288,12 @@ public class FrameRR extends JFrame {
             int tiempoEjecucion = tiempoFin - tiempoInicio;
             Color color = new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
             g.setColor(color);
-            g.fillRect(x + tiempoInicio, y, tiempoEjecucion, 50);
+            g.fillRect(x, y, tiempoEjecucion, 50);
             g.setColor(Color.BLACK);
-            g.drawRect(x + tiempoInicio, y, tiempoEjecucion, 30);
+            g.drawRect(x, y, tiempoEjecucion, 30);
             String s = String.valueOf(p.getNameP());
-            g.drawString(s, x + tiempoInicio + tiempoEjecucion / 2 - 10, y + 20);
+            g.drawString(s, x, y + 20);
+            x += separacion;
         }
 
         // Dibujar las líneas verticales para marcar los tiempos de cada proceso
@@ -320,6 +363,37 @@ public class FrameRR extends JFrame {
 
         g.dispose();
         return image;
+    }*/
+
+    public void paint(Graphics g) {
+        super.paint(g);
+        // Dibujar tabla
+        int y = 50;
+        int width = 50, height = 30;
+        int tiempoTotal = 0;
+        for (procesoRR proceso : RR) {
+            tiempoTotal = Math.max(tiempoTotal, proceso.getRR_T() + proceso.getA_T());
+            y += height;
+        }
+        // Dibujar diagrama de Gantt
+        y += height * 2;
+        int anchoTotal = 780;
+        int anchoCelda = anchoTotal / tiempoTotal;
+        int x = 10;
+        y += 30;
+        for (procesoRR proceso : RR) {
+            Color colorProceso = new Color((int) (Math.random() * 0x1000000));
+            g.setColor(colorProceso);
+            int tiempoProceso = proceso.getRR_T();
+            int tiempoInicio = proceso.getA_T();
+            int tiempoFin = tiempoInicio + tiempoProceso;
+            g.fillRect(x + tiempoInicio * anchoCelda, y, tiempoProceso * anchoCelda, height / 2);
+            g.setColor(Color.BLACK);
+            g.drawString(String.valueOf(proceso.getNameP()), x + tiempoInicio * anchoCelda, y + height / 2);
+            for (int i = tiempoInicio; i <= tiempoFin; i++) {
+                g.drawLine(x + i * anchoCelda, y, x + i * anchoCelda, y + height / 2);
+            }
+        }
     }
 
     public static void main(String[] args) {
