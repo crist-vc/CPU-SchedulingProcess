@@ -1,0 +1,230 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package FCFS;
+
+import java.util.ArrayList;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Graphics;
+import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
+/**
+ *
+ * @author lenovo
+ */
+public class FrameFCFS extends JFrame{
+    private ArrayList<Nodo> list;
+    float MediaA;
+    float MediaF;
+    
+    public FrameFCFS(){
+        //variables del proceso
+        int Hl, Ts;
+        ArrayList<Nodo> Temp = new ArrayList<>();
+        int Ps = Integer.parseInt(JOptionPane.showInputDialog(null, 
+                "Ingresa la cantidad de procesos:", "No. Procesos", 
+                JOptionPane.QUESTION_MESSAGE));
+        int NumPro = Ps;
+        for(int ct=Ps+1; Ps != 0; Ps--){
+            String mensaje = "Ingresar la hora de llegada del " 
+                    + "Proceso No. "+(ct-Ps)+":";
+            Hl = Integer.parseInt(JOptionPane.showInputDialog(null,mensaje, 
+                    "Hora de llegada del Proceso:",
+                    JOptionPane.QUESTION_MESSAGE));
+            Ts = Integer.parseInt(JOptionPane.showInputDialog(null,"Y su " 
+                    + "tiempo de servicio:","Tiempo Servicio del proceso",
+                    JOptionPane.QUESTION_MESSAGE));
+            Temp.add(new Nodo(Hl,Ts));
+        }
+        boolean on = true;
+        ArrayList<Nodo> FCFS = new ArrayList<>();
+        //procesos con menor hora de llegada
+        while(on){
+            int mini = 1000000;
+            if(!Temp.isEmpty()){
+                int cont = 0, pos = 0;
+                for(Nodo nodo : Temp){
+                    if(nodo.getH_Ll() <= mini){
+                        mini = nodo.getH_Ll();
+                        pos = cont++;
+                    }
+                    else{cont++;}
+                }
+                FCFS.add(Temp.remove(pos));
+            }
+            else{on = false;}
+        }
+        
+        int TimF = 0, num = 1;
+        float MediaTq = 0, Media = 0, T_nr, Time, Time2;
+        for(int cont = 0; cont < FCFS.size(); cont++){
+            FCFS.get(cont).setNumP(num++);
+            if(cont == 0){
+                //Acumulacion de los tiempos de finalizacion
+                TimF = FCFS.get(0).getH_Ll() + TimF + FCFS.get(cont).getT_S();
+            }
+            else{TimF = TimF + FCFS.get(cont).getT_S();}
+            FCFS.get(cont).setT_F(TimF);
+            FCFS.get(cont).setT_R(TimF - FCFS.get(cont).getH_Ll());
+            T_nr = (float) FCFS.get(cont).getT_R();
+            FCFS.get(cont).setT_NR(T_nr/FCFS.get(cont).getT_S());
+            Time = (float) FCFS.get(cont).getT_R();
+            MediaTq = MediaTq + Time;
+            Time2 = (float) FCFS.get(cont).getT_NR();
+            Media = Media + Time2;
+        }
+        MediaA = MediaTq/NumPro;
+        MediaF = Media/NumPro;
+        list = FCFS;
+        
+        
+        setTitle("Algoritmos de Planificacion: FCFS " + "First Come First Served");
+        //setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 600);
+        
+        int Ncol = NumPro+1;
+        
+        Object datos[][] = new Object[5][Ncol];
+        //Matriz para los datos de los procesos
+        for (int fil = 0; fil < 5; fil++) {
+            switch (fil) {
+                case 0:
+                    datos[fil][0] = "Hora de Llegada: ";
+                    break;
+                case 1:
+                    datos[fil][0] = "Tiempo de Espera: ";
+                    break;
+                case 2:
+                    datos[fil][0] = "Tiempo Fzn: ";
+                    break;
+                case 3:
+                    datos[fil][0] = "Tiempo de Retorno: ";
+                    break;
+                case 4:
+                    datos[fil][0] = "Tiempo NR: ";
+                    break;
+            }
+            int con = 0;
+            for (int col = 1; col < Ncol; col++, con++) {
+                switch (fil) {
+                    case 0:
+                        datos[fil][col] = FCFS.get(con).getH_Ll();
+                        break;
+                    case 1:
+                        datos[fil][col] = FCFS.get(con).getT_S();
+                        break;
+                    case 2:
+                        datos[fil][col] = FCFS.get(con).getT_F();
+                        break;
+                    case 3:
+                        datos[fil][col] = FCFS.get(con).getT_R();
+                        break;
+                    case 4:
+                        datos[fil][col] = FCFS.get(con).getT_NR();
+                        break;
+                }
+            }
+        }
+        
+        int in = 0;
+        Object columnas[] = new Object[Ncol];
+        for (int i = 0; i < Ncol; i++) {
+            if (i == 0){columnas[i] = "Numero de Procesos: ";}
+            else{
+                columnas[i] = FCFS.get(in).getNumP();
+                in++;
+            }
+        }
+        
+        JTable tbl = new JTable(datos, columnas);
+        JScrollPane panel = new JScrollPane(tbl);
+        getContentPane().add(panel, BorderLayout.CENTER);
+        setVisible(true);
+    }
+    @Override
+    public void paint(Graphics g){
+        super.paint(g);
+        
+        int sizelist = list.size();
+        int size = list.get(sizelist - 1).getT_F();
+        
+        g.setColor(Color.BLACK);
+        g.drawString("Media Tq:", 550, 160);
+        String Tq = Float.toString(MediaA);
+        g.drawString(Tq, 640, 160);
+        
+        g.drawString("Media Tq / Ts:", 550, 190);
+        String Tqs = Float.toString(MediaF);
+        g.drawString(Tq, 640, 190);
+
+        //Dibujar Tabla
+        g.drawString("FCFS / Procesos:", 100, 200);
+        int total = size * 22;
+        g.drawLine(50, 249, (total + 50), 249);
+        sizelist *= 22;
+        g.drawLine(50, 250, 50, (sizelist + 250));
+        
+        //dibujar numeros de cuantum
+        int lim = 21;
+        for (int ps = 0; total > 0; total -= 22, ps++) {
+            String proc = Integer.toString(ps);
+            if(ps == 0) g.drawString(proc, 50, 248);
+            else{
+                g.drawString(proc, (lim + 50), 248);
+                lim += 22;
+            }
+        }
+        lim = 22;
+        for (int ps = 1; sizelist > 0; sizelist -= 22, ps++) {
+            String proc = Integer.toString(ps);
+            if(ps == 1) g.drawString(proc, 41, 271);
+            else{
+                g.drawString(proc, 41, (lim + 271));
+                lim += 22;
+            }
+        }
+        
+        int posY = 250, tfin = 0;
+        int iniq, inip;
+        
+        for(Nodo nodo : list){
+            if(nodo.getNumP() == 1){
+                iniq = nodo.getH_Ll() * 22;
+                inip = 0;
+                tfin = nodo.getT_F();
+            }
+            else{
+                iniq = tfin * 22;
+                inip = (nodo.getNumP()-1) * 22;
+                tfin = nodo.getT_F();
+            }
+            int TimS = nodo.getT_S();
+            
+            int R = (int) (Math.random()*256);
+            int G = (int) (Math.random()*256);
+            int B = (int) (Math.random()*256);
+            
+            Color randomColor = new Color(R, G, B);
+            int posX = 50;
+            g.setColor(randomColor);
+            for(; TimS > 0;TimS--){
+                detenerElTiempo();
+                g.fillRect((posX+iniq), (posY+inip), 20, 20);
+                posX += 22;
+            }
+        }
+        
+    }
+    
+    public static void detenerElTiempo(){
+        try{
+            Thread.sleep(500);
+        }catch(InterruptedException e){
+            
+        }
+    }
+}

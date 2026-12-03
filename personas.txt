@@ -1,0 +1,8 @@
+ID: 005
+Nombre: Vic
+Apellido: Drago
+Edad: 20
+Calle: Main Street
+CP: 12345
+Email: vic@gmail.com
+
